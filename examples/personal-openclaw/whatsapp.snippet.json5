@@ -1,0 +1,11 @@
+{
+  channels: {
+    whatsapp: {
+      dmPolicy: "pairing",
+      allowFrom: ["${WHATSAPP_OWNER_E164}"],
+      groupPolicy: "allowlist",
+      groupAllowFrom: ["${WHATSAPP_OWNER_E164}"],
+      configWrites: false,
+    },
+  },
+}

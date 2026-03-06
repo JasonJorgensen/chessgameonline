@@ -1,0 +1,71 @@
+{
+  agents: {
+    defaults: {
+      model: {
+        primary: "anthropic/claude-sonnet-4-6",
+        fallbacks: [],
+      },
+      models: {
+        "anthropic/claude-sonnet-4-6": {},
+      },
+      compaction: {
+        mode: "safeguard",
+      },
+      maxConcurrent: 4,
+      subagents: {
+        maxConcurrent: 8,
+      },
+    },
+  },
+
+  session: {
+    dmScope: "per-channel-peer",
+  },
+
+  tools: {
+    profile: "messaging",
+    deny: [
+      "group:automation",
+      "group:runtime",
+      "group:fs",
+      "sessions_spawn",
+      "sessions_send",
+    ],
+    fs: {
+      workspaceOnly: true,
+    },
+    exec: {
+      security: "deny",
+      ask: "always",
+    },
+    elevated: {
+      enabled: false,
+    },
+  },
+
+  commands: {
+    native: "auto",
+    nativeSkills: "auto",
+    restart: true,
+    ownerDisplay: "raw",
+  },
+
+  channels: {
+    telegram: {
+      enabled: true,
+      configWrites: false,
+      dmPolicy: "allowlist",
+      allowFrom: ["${TELEGRAM_OWNER_ID}"],
+      groupPolicy: "disabled",
+    },
+  },
+
+  gateway: {
+    mode: "local",
+    bind: "loopback",
+    auth: {
+      mode: "token",
+      token: "${OPENCLAW_GATEWAY_TOKEN}",
+    },
+  },
+}
